@@ -1,0 +1,24 @@
+# Canonical on-chain identity of the `ckb-script` verifier binary.
+#
+# These values are produced by the pinned Docker build (see /Dockerfile,
+# `--target artifact`), which fixes the base image, the Rust toolchain, and
+# the RISC-V C toolchain (gcc/ar). A native build on a host with a different
+# C compiler can differ; that is the drift these values exist to catch.
+#
+# code_hash is the CKB blake2b-256 digest (personalization "ckb-default-hash")
+# of the binary -- the value consumers bind to on-chain. Changing it breaks
+# existing bindings, so bump these only with intent.
+#
+# Verify with: ./scripts/verify-code-hash.sh
+#
+# A native build (scripts/verify-reproducible.sh) can differ from these values
+# by a few bytes without any code change: if the builder has the `rust-src`
+# component installed, panic/assert location metadata embeds on-disk stdlib
+# paths (/rustup-toolchains/.../rustlib/src/...) instead of the upstream
+# /rustc/<commit>/ form the Docker image's minimal toolchain uses. The .text
+# section is identical either way; only .rodata string data shifts. The Docker
+# build is the single source of truth because it does not depend on this.
+
+code_hash=0xa682feb0871bbf70c6755db0b2880edc8939ab47ec2dd4a54275f6454a05bf97
+sha256=ed6f34383c6ec3cc99281730610d9f27e98ea4ef0881b231c3af7639e1dc3841
+size=98392
