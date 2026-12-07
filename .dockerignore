@@ -1,0 +1,12 @@
+**
+!Cargo.toml
+!Cargo.lock
+!script/
+!script/**
+!scripts/
+!scripts/build-ckb-script.sh
+!host/
+!host/**
+!integration-tests/
+!integration-tests/**
+**/target/
