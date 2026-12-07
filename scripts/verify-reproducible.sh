@@ -36,3 +36,8 @@ SIZE="$(wc -c < "${BIN}")"
 echo
 echo "reproducible: ${H1}"
 echo "size:         ${SIZE} bytes"
+echo
+echo "note: this checks same-machine native determinism only. The canonical"
+echo "on-chain code_hash is defined by the pinned Docker build; a native build"
+echo "may differ from it. Verify the canonical identity with:"
+echo "    ./scripts/verify-code-hash.sh"
