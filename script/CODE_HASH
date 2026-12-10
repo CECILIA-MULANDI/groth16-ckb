@@ -19,6 +19,6 @@
 # section is identical either way; only .rodata string data shifts. The Docker
 # build is the single source of truth because it does not depend on this.
 
-code_hash=0xa682feb0871bbf70c6755db0b2880edc8939ab47ec2dd4a54275f6454a05bf97
-sha256=ed6f34383c6ec3cc99281730610d9f27e98ea4ef0881b231c3af7639e1dc3841
-size=98392
+code_hash=0x873a479b00ddc09ae28e17ca357ee7295dfd242a48c731d873388050f3eff93d
+sha256=f5ea6af126db4a9b460dedf4cc76babe56bfa7e55d237f4dc489ff1d30a5c997
+size=95416
