@@ -1,9 +1,9 @@
 name: reproducible-build
 
 # Prove the pinned Docker build reproduces the canonical on-chain code_hash
-# (script/CODE_HASH) on an independent machine. The amd64 lane is the common
-# case; the arm64 lane runs the same pinned amd64 image under emulation, which
-# mirrors building on an Apple Silicon host.
+# (script/CODE_HASH) on an independent machine. The canonical artifact is
+# amd64-only (the Dockerfile pins an amd64 base), so verification runs on a
+# native amd64 runner.
 
 on:
   push:
@@ -13,25 +13,11 @@ on:
 
 jobs:
   verify:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [ubuntu-24.04, ubuntu-24.04-arm]
-    runs-on: ${{ matrix.runner }}
+    runs-on: ubuntu-24.04
     env:
       DOCKER_BUILDKIT: "1"
-      # The image is pinned to an amd64 base; force amd64 so the arm64 runner
-      # builds the identical image (under emulation) rather than an arm variant.
-      DOCKER_DEFAULT_PLATFORM: linux/amd64
     steps:
       - uses: actions/checkout@v4
-
-      # Needed on the arm64 runner to execute the amd64 image's binaries.
-      - name: Set up QEMU
-        if: endsWith(matrix.runner, '-arm')
-        uses: docker/setup-qemu-action@v3
-        with:
-          platforms: amd64
 
       - name: Verify canonical code_hash
         run: ./scripts/verify-code-hash.sh
